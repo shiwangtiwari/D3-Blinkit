@@ -147,7 +147,7 @@ export default function HowItWorks() {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </Head>
 
-      <div style={{ maxWidth: 860, margin: "0 auto", padding: "44px 24px 100px", fontFamily: FF }}>
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "2.5rem 1.5rem 4rem", fontFamily: FF, background: "#f9f9f8", minHeight: "100vh", color: DARK }}>
 
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 6 }}>
