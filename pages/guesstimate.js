@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { useRouter } from "next/router";
 
 const BLINKIT_GREEN = "#54B226";
 const DARK = "#1a1a1a";
@@ -42,6 +43,41 @@ function SectionLabel({ text }) {
   return <p style={styles.sectionLabel}>{text}</p>;
 }
 
+function NavBar() {
+  const router = useRouter();
+  const links = [
+    { href: "/rice", label: "RICE Score" },
+    { href: "/guesstimate", label: "Guesstimate" },
+    { href: "/how-it-works", label: "How It Works" },
+  ];
+  return (
+    <div style={{ display: "flex", gap: 4, marginBottom: "1.25rem", borderBottom: `1.5px solid ${BORDER}`, paddingBottom: 0 }}>
+      {links.map(l => {
+        const active = router.pathname === l.href;
+        return (
+          <a
+            key={l.href}
+            href={l.href}
+            style={{
+              fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+              fontSize: 13,
+              fontWeight: active ? 700 : 500,
+              color: active ? DARK : MUTED,
+              padding: "8px 16px",
+              borderBottom: active ? "2px solid #F8CB46" : "2px solid transparent",
+              marginBottom: -1.5,
+              textDecoration: "none",
+              transition: "color 0.15s",
+            }}
+          >
+            {l.label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 function DataRow({ label, value, source, valueColor, last }) {
   return (
     <div style={{ ...styles.dataRow, borderBottom: last ? "none" : `0.5px solid ${BORDER}` }}>
@@ -79,7 +115,7 @@ export default function Guesstimate() {
   return (
     <>
       <Head>
-        <title>Guesstimate — Blinkit Smart Basket</title>
+        <title>Guesstimate: Blinkit Smart Basket</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href={FAVICON} />
         <link
@@ -96,6 +132,7 @@ export default function Guesstimate() {
             <span style={styles.brandDivider}>|</span>
             <span style={styles.brandName}>Smart Basket</span>
           </div>
+          <NavBar />
           <h1 style={styles.h1}>Guesstimate: value of solving cross-category discovery</h1>
           <p style={styles.subtitle}>
             How much incremental GMV could the Smart Basket nudge unlock at scale?
@@ -115,7 +152,7 @@ export default function Guesstimate() {
         <div style={styles.legend}>
           <LegendItem color="#0F6E56" label="Real public figure, cited source" />
           <LegendItem color="#534AB7" label="Derived from our survey / pipeline data" />
-          <LegendItem color="#185FA5" label="Assumption — no real data yet" />
+          <LegendItem color="#185FA5" label="Assumption (no real data yet)" />
           <LegendItem color={FAINT} label="Calculated from inputs above" />
         </div>
 
@@ -133,7 +170,7 @@ export default function Guesstimate() {
           <DataRow label="Users matching Autopilot Reorderer pattern" value="70%" source="Round-number assumption; directionally supported by survey (55–69% across reorder-behavior questions, n=29)" valueColor="#534AB7" />
           <DataRow label="Nudge visibility rate at checkout" value="60%" source="Assumption, conservative" valueColor="#185FA5" />
           <DataRow label="Add-to-cart conversion rate on nudge" value="8%" source="Min target, Slide 3 hypothesis" valueColor="#185FA5" />
-          <DataRow label="New-category item AOV — first try" value="Rs 150" source="Lower than full basket AOV" valueColor="#185FA5" last />
+          <DataRow label="New-category item AOV, first try" value="Rs 150" source="Lower than full basket AOV" valueColor="#185FA5" last />
         </div>
 
         {/* Section 3 */}
@@ -148,7 +185,7 @@ export default function Guesstimate() {
 
         {/* Output */}
         <div style={styles.outputWrap}>
-          <p style={styles.outputTitle}>Output — incremental GMV from Smart Basket nudge</p>
+          <p style={styles.outputTitle}>Output: incremental GMV from Smart Basket nudge</p>
           <div style={styles.outputGrid}>
             <OutputCard label="Monthly incremental GMV" value="Rs 13.71 Cr" sub="9,13,920 orders × Rs 150" />
             <OutputCard label="Annualized incremental GMV" value="Rs 164.51 Cr" sub="Monthly GMV × 12" />
