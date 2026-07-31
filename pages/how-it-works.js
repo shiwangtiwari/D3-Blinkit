@@ -315,7 +315,6 @@ export default function HowItWorks() {
         <AssetLink href="/rice" label="RICE Scoring" desc="Three solutions evaluated against the same framework. One was built." />
         <AssetLink href="/guesstimate" label="Guesstimate Model" desc="Incremental GMV estimate with color-coded source attribution." />
         <AssetLink href="https://d2-blinkit.vercel.app/" label="AI Discovery Engine (D2)" desc="1,718 reviews classified by Claude. Try the live pipeline with your own reviews." />
-        <AssetLink href="https://docs.google.com/presentation/d/1LXNtqHffDpM4bD-PjY4YbDe6pNjM3vlYoKQ1kV4SQ5Q/htmlpresent" label="10-Slide Deck" desc="Full project deck: problem framing, research, solution, metrics, rollout." />
 
         {/* Footer */}
         <div style={{ marginTop: 56, paddingTop: 24, borderTop: `1.5px solid ${BORDER}`, display: "flex", alignItems: "center", gap: 14 }}>
