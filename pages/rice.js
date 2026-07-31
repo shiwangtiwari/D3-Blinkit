@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { useRouter } from "next/router";
 
 const BLINKIT_GREEN = "#54B226";
 const DARK = "#1a1a1a";
@@ -34,13 +35,13 @@ const BlinkitWordmark = ({ height = 28 }) => (
 const solutions = [
   {
     name: "Category Trial Program",
-    description: "Let users try one item from an unfamiliar category risk-free — easy return or refund if not satisfied.",
+    description: "Let users try one item from an unfamiliar category risk-free. Easy return or refund if not satisfied.",
     reach: 3, impact: 3, confidence: 4, effort: 2, score: 18.0, selected: false,
     rationale: "Wide applicability and strong trust signal, but returns infra for 10-min delivery is operationally unproven.",
   },
   {
     name: "Neighborhood Trending Feed",
-    description: "Show a feed of what people in the same pin code are ordering most — social proof drives discovery.",
+    description: "Show a feed of what people in the same pin code are ordering most. Social proof drives discovery.",
     reach: 3, impact: 3, confidence: 3, effort: 2, score: 13.5, selected: false,
     rationale: "Social proof is a strong trigger but data density per pin code is a real risk in Tier 2+ cities.",
   },
@@ -51,6 +52,41 @@ const solutions = [
     rationale: "100% checkout reach × highest-intent moment × deployed MVP × no infra changes = dominant score.",
   },
 ];
+
+function NavBar() {
+  const router = useRouter();
+  const links = [
+    { href: "/rice", label: "RICE Score" },
+    { href: "/guesstimate", label: "Guesstimate" },
+    { href: "/how-it-works", label: "How It Works" },
+  ];
+  return (
+    <div style={{ display: "flex", gap: 4, marginBottom: "1.25rem", borderBottom: `1.5px solid ${BORDER}`, paddingBottom: 0 }}>
+      {links.map(l => {
+        const active = router.pathname === l.href;
+        return (
+          <a
+            key={l.href}
+            href={l.href}
+            style={{
+              fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+              fontSize: 13,
+              fontWeight: active ? 700 : 500,
+              color: active ? DARK : MUTED,
+              padding: "8px 16px",
+              borderBottom: active ? `2px solid #F8CB46` : "2px solid transparent",
+              marginBottom: -1.5,
+              textDecoration: "none",
+              transition: "color 0.15s",
+            }}
+          >
+            {l.label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
 
 function ScoreBadge({ value }) {
   const color = value >= 20 ? BLINKIT_GREEN : value >= 5 ? "#185FA5" : FAINT;
@@ -77,7 +113,7 @@ export default function Rice() {
   return (
     <>
       <Head>
-        <title>RICE Score — Blinkit Smart Basket</title>
+        <title>RICE Score: Blinkit Smart Basket</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href={FAVICON} />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -91,6 +127,7 @@ export default function Rice() {
             <span style={styles.brandDivider}>|</span>
             <span style={styles.brandName}>Smart Basket</span>
           </div>
+          <NavBar />
           <h1 style={styles.h1}>Solution selection: RICE scoring</h1>
           <p style={styles.subtitle}>Three solutions were evaluated against the same framework. One was built.</p>
         </div>
