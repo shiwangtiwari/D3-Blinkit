@@ -130,7 +130,7 @@ export default function Guesstimate() {
         {/* Section 2 */}
         <SectionLabel text="Project-derived inputs" />
         <div style={styles.card}>
-          <DataRow label="Users matching Autopilot Reorderer pattern" value="70%" source="20 of 29 survey respondents" valueColor="#534AB7" />
+          <DataRow label="Users matching Autopilot Reorderer pattern" value="70%" source="Survey (n=29); rounded up from 69% for model input" valueColor="#534AB7" />
           <DataRow label="Nudge visibility rate at checkout" value="60%" source="Assumption, conservative" valueColor="#185FA5" />
           <DataRow label="Add-to-cart conversion rate on nudge" value="8%" source="Min target, Slide 3 hypothesis" valueColor="#185FA5" />
           <DataRow label="New-category item AOV — first try" value="Rs 150" source="Lower than full basket AOV" valueColor="#185FA5" last />
